@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { UtensilsCrossed, ShoppingBag, Phone, Mail, MapPin, Flame } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 
 // Change these to your real details
 export const INFO = {
@@ -26,6 +27,7 @@ export function Logo() {
 const links = [['Home', '#home'], ['Categories', '#categories'], ['Menu', '#menu'], ['Contact', '#contact']]
 
 export default function Navbar() {
+  const { token, role, logout } = useAuth()
   const { pathname, search, hash } = useLocation()
   const q = pathname === '/menu' && search ? search : '?table=1'
   const to = (h) => ({ pathname: '/menu', search: q, hash: h })
@@ -59,7 +61,25 @@ export default function Navbar() {
               )
             })}
           </nav>
-          <Link to={to('#menu')} className="btn-red px-7 py-4"><ShoppingBag size={18} /> Order Now</Link>
+          <div className="flex items-center gap-5">
+  {!token && <Link to="/my-order" className="font-medium hover:text-[#e8291c]">My Order</Link>}
+  {token && <Link to="/kitchen" className="font-medium hover:text-[#e8291c]">Kitchen</Link>}
+  {token && role === 'owner' && <Link to="/admin" className="font-medium hover:text-[#e8291c]">Dashboard</Link>}
+  {token && (
+    <span className="text-xs font-semibold bg-gray-100 rounded-full px-3 py-1">
+      {role === 'owner' ? 'Admin' : 'Kitchen Staff'}
+    </span>
+  )}
+  {token ? (
+    <button onClick={logout} className="font-medium hover:text-[#e8291c]">Logout</button>
+  ) : (
+    <>
+      <Link to="/login?as=kitchen" className="text-sm font-medium hover:text-[#e8291c]">Staff Login</Link>
+      <Link to="/login?as=admin" className="text-sm font-medium hover:text-[#e8291c]">Admin Login</Link>
+    </>
+  )}
+  <Link to={to('#menu')} className="btn-red px-7 py-4"><ShoppingBag size={18} /> Order Now</Link>
+</div>
         </div>
       </header>
     </>

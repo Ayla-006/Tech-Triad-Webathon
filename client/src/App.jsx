@@ -8,6 +8,8 @@ import Menu from './pages/Menu'
 import Kitchen from './pages/Kitchen'
 import Login from './pages/Login'
 import Admin from './pages/Admin'
+import MyOrder from './pages/MyOrder'
+
 
 export default function App() {
   return (
@@ -20,9 +22,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Navigate to="/menu?table=1" replace />} />
               <Route path="/menu" element={<Menu />} />
-              <Route path="/kitchen" element={<Kitchen />} />
+             <Route path="/kitchen" element={<ProtectedRoute roles={['kitchen', 'owner']}><Kitchen /></ProtectedRoute>} />
+            <Route path="/my-order" element={<MyOrder />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />
+             <Route path="/admin" element={<ProtectedRoute roles={['owner']}><Admin /></ProtectedRoute>} />
             </Routes>
           </div>
         </CartProvider>

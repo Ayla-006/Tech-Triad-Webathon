@@ -1,3 +1,4 @@
+import OrderStatus from '../components/OrderStatus'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
@@ -39,6 +40,7 @@ export default function Menu() {
   const [loading, setLoading] = useState(true)
   const [placing, setPlacing] = useState(false)
   const [placed, setPlaced] = useState(false)
+  const [orderId, setOrderId] = useState(null)
   const [active, setActive] = useState('All')
   const [showTop, setShowTop] = useState(false)
 
@@ -68,32 +70,35 @@ export default function Menu() {
   }
 
   const placeOrder = async () => {
-    if (!table) return toast.error('Scan the QR code on your table to place an order')
-    setPlacing(true)
-    try {
-      await api.post('/orders', {
-        table: Number(table),
-        items: cart.map((i) => ({ name: i.name, price: i.price, qty: i.qty })),
-      })
-      clearCart()
-      setPlaced(true)
-    } catch {
-      toast.error('Could not place order. Try again.')
-    } finally {
-      setPlacing(false)
-    }
+  if (!table) return toast.error('Scan the QR code on your table to place an order')
+  setPlacing(true)
+  try {
+    const res = await api.post('/orders', {
+      table: Number(table),
+      items: cart.map((i) => ({ name: i.name, price: i.price, qty: i.qty })),
+    })
+    setOrderId(res.data._id)
+    localStorage.setItem('lastOrderId', res.data._id)
+    clearCart()
+    setPlaced(true)
+  } catch {
+    toast.error('Could not place order. Try again.')
+  } finally {
+    setPlacing(false)
   }
+}
 
-  if (placed) {
-    return (
-      <div className="max-w-md mx-auto mt-20 card-soft p-10 text-center">
-        <div className="text-5xl mb-2">✅</div>
-        <h2 className="font-display text-3xl font-bold">Order placed!</h2>
-        <p className="text-gray-500 mt-2">The kitchen is preparing your food for table {table}.</p>
-        <button onClick={() => setPlaced(false)} className="btn-red mt-6 px-8 py-3">Order more</button>
-      </div>
-    )
-  }
+   if (placed) {
+  return (
+    <div className="max-w-md mx-auto mt-20 card-soft p-10 text-center">
+      <div className="text-5xl mb-2">✅</div>
+      <h2 className="font-display text-3xl font-bold">Order placed!</h2>
+      <p className="text-gray-500 mt-2">We are preparing your food for table {table}.</p>
+      {orderId && <OrderStatus orderId={orderId} />}
+      <button onClick={() => setPlaced(false)} className="btn-red mt-6 px-8 py-3">Order more</button>
+    </div>
+  )
+}
 
   return (
     <div className="pb-24">
@@ -214,10 +219,11 @@ export default function Menu() {
             <p className="text-white/50 mt-2">{INFO.phone} · {INFO.email}</p>
             <p className="text-white/50">{INFO.address}</p>
           </div>
-          <div className="flex gap-8 text-white/70">
-            <Link to="/kitchen" className="hover:text-white">Kitchen</Link>
-            <Link to="/login" className="hover:text-white">Owner Login</Link>
-          </div>
+         <div className="flex gap-8 text-white/70">
+  <Link to="/my-order" className="hover:text-white">My Order</Link>
+  <Link to="/login?as=kitchen" className="hover:text-white">Staff Login</Link>
+  <Link to="/login?as=admin" className="hover:text-white">Admin Login</Link>
+</div>
         </div>
       </footer>
 

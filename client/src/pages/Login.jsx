@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { useAuth } from '../context/AuthContext'
 
@@ -7,16 +7,23 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const { login } = useAuth()
+  const { login, logout } = useAuth()
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const isAdmin = params.get('as') === 'admin'
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
     try {
-      await login(email, password)
+      const role = await login(email, password)
+      if (isAdmin && role !== 'owner') {
+        logout()
+        toast.error('This is not an admin account')
+        return
+      }
       toast.success('Welcome back!')
-      navigate('/admin')
+      navigate(role === 'owner' ? '/admin' : '/kitchen')
     } catch {
       toast.error('Invalid email or password')
     } finally {
@@ -30,7 +37,9 @@ export default function Login() {
     <div className="max-w-sm mx-auto mt-16 card-soft p-8">
       <div className="text-center mb-6">
         <p className="font-script text-2xl text-[#e8291c]">Welcome back</p>
-        <h1 className="font-display text-3xl font-bold">Owner <span className="text-[#e8291c]">Login</span></h1>
+        <h1 className="font-display text-3xl font-bold">
+          {isAdmin ? 'Admin' : 'Kitchen Staff'} <span className="text-[#e8291c]">Login</span>
+        </h1>
         <div className="title-bar" />
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">

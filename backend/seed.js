@@ -20,7 +20,8 @@ const menu = [
   await MenuItem.deleteMany({});
   await MenuItem.insertMany(menu);
   await User.deleteMany({});
-  await User.create({ email: 'owner@demo.com', password: await bcrypt.hash('owner123', 10) });
+  await User.create({ email: 'owner@demo.com', password: await bcrypt.hash('owner123', 10), role: 'owner' });
+await User.create({ email: 'kitchen@demo.com', password: await bcrypt.hash('kitchen123', 10), role: 'kitchen' });
   console.log('Seeded menu and owner (owner@demo.com / owner123)');
   process.exit();
 })();
