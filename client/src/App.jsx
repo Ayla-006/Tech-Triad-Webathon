@@ -3,6 +3,7 @@ import { Toaster } from 'react-hot-toast'
 import { CartProvider } from './context/CartContext'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
+import Navbar from './components/Navbar'
 import Menu from './pages/Menu'
 import Kitchen from './pages/Kitchen'
 import Login from './pages/Login'
@@ -14,7 +15,8 @@ export default function App() {
       <AuthProvider>
         <CartProvider>
           <Toaster />
-          <div className="min-h-screen bg-orange-50">
+          <div className="min-h-screen bg-[#fdf6f0]">
+            <Navbar />
             <Routes>
               <Route path="/" element={<Navigate to="/menu?table=1" replace />} />
               <Route path="/menu" element={<Menu />} />

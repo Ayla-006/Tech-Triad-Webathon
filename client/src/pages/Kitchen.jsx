@@ -35,19 +35,24 @@ export default function Kitchen() {
   const done = orders.filter((o) => o.status === 'ready')
 
   return (
-    <div className="p-4 max-w-6xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">Kitchen Queue</h1>
-      {error && <p className="text-red-600 mb-3">Could not reach the backend.</p>}
-      {active.length === 0 && !error && <p className="text-gray-500">No active orders.</p>}
+    <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="text-center mb-8">
+        <p className="font-script text-2xl text-[#e8291c]">Live Orders</p>
+        <h1 className="font-display text-4xl font-bold">Kitchen <span className="text-[#e8291c]">Queue</span></h1>
+        <div className="title-bar" />
+      </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {error && <p className="text-red-600 mb-3 text-center">Could not reach the backend.</p>}
+      {active.length === 0 && !error && <p className="text-gray-500 text-center">No active orders.</p>}
+
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {active.map((o) => <OrderCard key={o._id || o.id} order={o} onStatus={updateStatus} />)}
       </div>
 
       {done.length > 0 && (
         <>
-          <h2 className="text-xl font-semibold mt-8 mb-3">Ready</h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 opacity-70">
+          <h2 className="font-display text-2xl font-semibold mt-12 mb-4">Ready</h2>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 opacity-70">
             {done.map((o) => <OrderCard key={o._id || o.id} order={o} onStatus={updateStatus} />)}
           </div>
         </>

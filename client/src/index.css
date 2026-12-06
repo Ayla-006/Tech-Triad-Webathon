@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+
+
+:root { --red:#e8291c; --red-dark:#c81e12; --cream:#fdf6f0; --ink:#1a1a1a; --amber:#f5a623; --green:#2d6a4f; }
+body { font-family:'Poppins',sans-serif; background:var(--cream); color:var(--ink); }
+.font-display { font-family:'Playfair Display',serif; }
+.font-script  { font-family:'Dancing Script',cursive; }
+.btn-red {
+  background:linear-gradient(135deg,#ee3324,#c81e12); color:#fff; font-weight:600;
+  border-radius:9999px; box-shadow:0 8px 20px rgba(232,41,28,.3); transition:transform .15s, box-shadow .15s;
+}
+.btn-red:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(232,41,28,.4); }
+.btn-red:disabled { opacity:.6; transform:none; }
+.title-bar { width:88px; height:4px; border-radius:9px; margin:12px auto 0; background:linear-gradient(90deg,var(--red),var(--amber)); }
+.card-soft { background:#fff; border-radius:1.25rem; box-shadow:0 10px 30px rgba(60,20,10,.07); }
+
+
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.marquee-track { display: flex; width: max-content; animation: marquee-right 35s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

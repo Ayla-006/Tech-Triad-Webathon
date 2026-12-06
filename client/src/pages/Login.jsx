@@ -24,23 +24,19 @@ export default function Login() {
     }
   }
 
+  const input = 'w-full bg-[#fdf6f0] border border-transparent rounded-full px-5 py-3 outline-none focus:border-[#e8291c] focus:bg-white transition'
+
   return (
-    <div className="max-w-sm mx-auto mt-16 bg-white p-6 rounded-xl shadow">
-      <h1 className="text-2xl font-bold mb-4">Owner Login</h1>
-      <form onSubmit={handleSubmit} className="space-y-3">
-        <input
-          type="email" placeholder="Email" value={email}
-          onChange={(e) => setEmail(e.target.value)} required
-          className="w-full border rounded-lg px-3 py-2"
-        />
-        <input
-          type="password" placeholder="Password" value={password}
-          onChange={(e) => setPassword(e.target.value)} required
-          className="w-full border rounded-lg px-3 py-2"
-        />
-        <button disabled={loading} className="w-full bg-orange-600 text-white py-2 rounded-lg font-semibold disabled:opacity-60">
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
+    <div className="max-w-sm mx-auto mt-16 card-soft p-8">
+      <div className="text-center mb-6">
+        <p className="font-script text-2xl text-[#e8291c]">Welcome back</p>
+        <h1 className="font-display text-3xl font-bold">Owner <span className="text-[#e8291c]">Login</span></h1>
+        <div className="title-bar" />
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required className={input} />
+        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required className={input} />
+        <button disabled={loading} className="btn-red w-full py-3">{loading ? 'Logging in...' : 'Login'}</button>
       </form>
     </div>
   )
